@@ -54,6 +54,8 @@ The app has a top-level React Router route for `/`, a one-segment slug, category
 |---|---|
 | `/` | Home |
 | `/about/` | About and managing committee |
+| `/services/` | Services overview and service detail sections |
+| `/courses/` | Course catalog and learning outcomes |
 | `/nav-nirman-professional-bim-course/` | Nav Nirman / Professional BIM course |
 | `/lakshaya-nirman-nata-aspirants/` | Lakshaya Nirman / NATA course |
 | `/franchise/` | Franchise information |
@@ -93,10 +95,10 @@ Shared presentation components defined in `App.jsx`:
 - `SiteLayout` — shared header/main/footer wrapper.
 - `Arrow`, `ButtonLink`, `Eyebrow`, and `SectionTitle` — small visual primitives.
 - `PageHero` — reusable image-and-copy hero for inner pages.
-- `ProgramCard` and `ArticleCard` — reusable course and journal cards.
+- `ProgramCard`, `ArticleCard`, and `FeaturedArticleCard` — reusable course and journal cards.
 - `EnquiryForm` — controlled form reused on both the registration and contact pages.
 
-Page-level components include `HomePage`, `AboutPage`, `FranchisePage`, `CoursePage`, `RegistrationPage`, `ContactPage`, `BlogPage`, `ArticlePage`, `GenericPage`, `ArchivePage`, and `NotFoundPage`.
+Page-level components include `HomePage`, `AboutPage`, `ServicesPage`, `CoursesPage`, `FranchisePage`, `CoursePage`, `RegistrationPage`, `ContactPage`, `BlogPage`, `ArticlePage`, `GenericPage`, `ArchivePage`, and `NotFoundPage`.
 
 Content and navigation arrays (`media`, `navigation`, `services`, `committee`, and `testimonials`) are colocated near the top of `App.jsx`. This is manageable at the current size, but couples layout, content, form behavior, and routing in a single large file.
 
@@ -142,9 +144,9 @@ The extraction report also says the listed video records were verified available
 
 ### Navigation
 
-The header contains About, Courses, Franchise, Stories, Contact, and an Enquire now action. Courses currently links directly to the BIM course. The NATA course is reached from the home course card and footer rather than the primary nav. The header has a mobile menu toggle; selecting a link closes it.
+The header contains About, Services, Courses, Franchise, Stories, Contact, and an Enquire now action. The Courses dropdown links to the course catalog and both course detail pages. The header has a mobile menu toggle; selecting a link closes it.
 
-The footer links to About, BIM/Revit, NATA preparation, Stories, two telephone numbers, email, and Facebook/Instagram/YouTube. The contact page adds a Google Maps link and a support number. Article pages provide Facebook and X sharing links.
+The footer links to About, Services, the course catalog, BIM/Revit, NATA preparation, Stories, two telephone numbers, email, and Facebook/Instagram/YouTube. The contact page adds a Google Maps link, a support number, and social links. Article pages provide Facebook and X sharing links.
 
 ### Interactions and forms
 

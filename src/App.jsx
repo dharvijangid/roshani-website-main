@@ -32,9 +32,11 @@ const media = {
 
 const navigation = [
   { label: 'About', to: '/about/' },
+  { label: 'Services', to: '/services/' },
   {
     label: 'Courses',
     children: [
+      { label: 'All courses', to: '/courses/' },
       { label: 'Professional BIM · Nav Nirman', to: '/nav-nirman-professional-bim-course/' },
       { label: 'NATA preparation · Lakshaya Nirman', to: '/lakshaya-nirman-nata-aspirants/' },
     ],
@@ -49,6 +51,7 @@ const services = [
     icon: 'software',
     title: 'Software solutions',
     copy: 'Design and engineering tools across CAD, CAM, CAE and BIM, alongside AR, VR, data and creative software.',
+    details: 'Software offerings span design and engineering tools including CAD, CAM, CAE and BIM, immersive technologies such as AR and VR, data insights across DA, BI and GIS, graphic design, and interactive software.',
     image: media.software,
   },
   {
@@ -56,6 +59,7 @@ const services = [
     icon: 'hardware',
     title: 'Hardware compatibility',
     copy: 'Practical hardware solutions configured to work smoothly with the software your team uses.',
+    details: 'Hardware solutions are tailored to integrate with purchased software, with the aim of supporting reliable performance and efficiency.',
     image: media.structure,
   },
   {
@@ -63,6 +67,7 @@ const services = [
     icon: 'people',
     title: 'Skilled manpower',
     copy: 'Experienced teams across CAD, BIM, IoT, data, graphics and entertainment software.',
+    details: 'The team’s listed technology expertise includes CAD, CAM, CAE, BIM, AR, VR, IoT, DA, BI, GIS, graphic design, and entertainment software.',
     image: media.product,
   },
   {
@@ -70,6 +75,7 @@ const services = [
     icon: 'training',
     title: 'Corporate training',
     copy: 'Specialized programs designed to help teams develop skills and adapt to changing technologies.',
+    details: 'Specialized corporate training covers a range of technologies and is intended to help teams excel in their roles and adapt to evolving industry trends.',
     image: media.bim,
   },
   {
@@ -77,6 +83,7 @@ const services = [
     icon: 'architecture',
     title: 'Architecture & consultancy',
     copy: 'Architecture, interior and structural consultancy for considered, functional spaces.',
+    details: 'Architecture, interior, and structural consultancy focused on transforming spaces through considered design.',
     image: media.nata,
   },
   {
@@ -84,6 +91,7 @@ const services = [
     icon: 'product',
     title: 'Product design',
     copy: 'Product design consultancy focused on useful, thoughtful and user-centred outcomes.',
+    details: 'Product design consultancy focused on developing innovative, user-centred solutions.',
     image: media.product,
   },
 ];
@@ -108,6 +116,21 @@ const courses = [
     tone: 'sand',
   },
 ];
+
+const courseOutcomes = {
+  bim: [
+    'Understand how BIM supports planning, design, construction and infrastructure management.',
+    'Build practical experience with Autodesk Revit and real BIM case studies.',
+    'Explore architecture, structure and MEP workflows through project-based learning.',
+    'Learn with expert guidance, mentoring and ongoing doubt-solving support.',
+  ],
+  nata: [
+    'Develop drawing and observation skills.',
+    'Build a stronger sense of proportion and aesthetic sensitivity.',
+    'Practice critical thinking connected to the study of architecture.',
+    'Understand the NATA pathway for admission to B.Arch programs.',
+  ],
+};
 
 const committee = [
   { name: 'Dipak Shah', role: 'Director', image: media.director },
@@ -395,6 +418,8 @@ function Footer() {
         <div>
           <h3>Explore</h3>
           <Link to="/about/">About Roshani</Link>
+          <Link to="/services/">Services</Link>
+          <Link to="/courses/">All courses</Link>
           <Link to="/nav-nirman-professional-bim-course/">BIM &amp; Revit</Link>
           <Link to="/lakshaya-nirman-nata-aspirants/">NATA preparation</Link>
           <Link to="/blog/">Stories &amp; updates</Link>
@@ -763,7 +788,10 @@ function ServiceIcon({ kind }) {
   }
 }
 
-function ServiceCard({ service }) {
+function ServiceCard({ service, learnMoreTo = '/contact/' }) {
+  const LearnMoreLink = learnMoreTo.startsWith('#') ? 'a' : Link;
+  const learnMoreProps = learnMoreTo.startsWith('#') ? { href: learnMoreTo } : { to: learnMoreTo };
+
   return (
     <article className="service-card">
       <div className="service-card-heading">
@@ -775,9 +803,9 @@ function ServiceCard({ service }) {
       </div>
       <h3>{service.title}</h3>
       <p>{service.copy}</p>
-      <Link className="service-link" to="/contact/">
+      <LearnMoreLink className="service-link" {...learnMoreProps}>
         Learn more <Arrow />
-      </Link>
+      </LearnMoreLink>
     </article>
   );
 }
@@ -845,6 +873,34 @@ function ProgramCard({ course }) {
   );
 }
 
+function articleCategory(post) {
+  const search = `${post.title || ''} ${post.path || ''} ${post.excerpt || ''}`.toLowerCase();
+  if (/\b(bim|revit)\b/.test(search)) return 'BIM & Revit';
+  if (/\b(nata|architecture|b\.arch)\b/.test(search)) return 'Architecture';
+  if (/\b(institute|manjalpur|opening|welcome)\b/.test(search)) return 'Company updates';
+  return 'Learning & design';
+}
+
+function FeaturedArticleCard({ post }) {
+  const title = cleanText(post.title.replace(/ - ROSHANI TECHNOLOGIES PVT LTD$/i, ''));
+  const summary = cleanText(post.excerpt || bodyFor(post)).replace(/\s+/g, ' ').slice(0, 260).trim();
+
+  return (
+    <article className="featured-article">
+      <Link to={post.path} className="featured-article-image" aria-label={`Read ${title}`}>
+        <img src={post.image || media.bimStory} alt="" fetchPriority="high" />
+      </Link>
+      <div className="featured-article-copy">
+        <span className="article-category">{articleCategory(post)}</span>
+        <p className="article-date">{formatDate(post.published)}</p>
+        <h3><Link to={post.path}>{title}</Link></h3>
+        <p className="article-summary">{summary}{summary.length >= 260 ? '…' : ''}</p>
+        <Link className="text-link" to={post.path}>Read the featured story <Arrow /></Link>
+      </div>
+    </article>
+  );
+}
+
 function ArticleCard({ post, image }) {
   const title = cleanText(post.title.replace(/ - ROSHANI TECHNOLOGIES PVT LTD$/i, ''));
   const summary = cleanText(post.excerpt || bodyFor(post)).replace(/\s+/g, ' ').slice(0, 148).trim();
@@ -852,6 +908,7 @@ function ArticleCard({ post, image }) {
     <article className="article-card">
       <Link to={post.path} className="article-card-image" aria-label={`Read ${title}`}>
         <img src={post.image || image} alt="" loading="lazy" />
+        <span className="article-category">{articleCategory(post)}</span>
         <span className="article-arrow"><Arrow diagonal /></span>
       </Link>
       <p className="article-date">{formatDate(post.published)}</p>
@@ -869,14 +926,32 @@ function formatDate(value) {
   return new Intl.DateTimeFormat('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
 }
 
-function PageHero({ eyebrow, title, lead, image, imageAlt = '' }) {
+function PageHero({
+  eyebrow,
+  title,
+  lead,
+  image,
+  imageAlt = '',
+  ctaTo,
+  ctaLabel,
+  secondaryTo,
+  secondaryLabel,
+}) {
   return (
     <section className="page-hero">
-      <div className="wrap page-hero-grid">
+      <div className={`wrap page-hero-grid${image ? '' : ' page-hero-no-image'}`}>
         <div className="page-hero-copy">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1>{title}</h1>
           {lead && <p>{lead}</p>}
+          {(ctaTo && ctaLabel) && (
+            <div className="page-hero-actions">
+              <ButtonLink to={ctaTo} variant="accent">{ctaLabel}</ButtonLink>
+              {(secondaryTo && secondaryLabel) && (
+                <Link className="text-link text-link-light" to={secondaryTo}>{secondaryLabel} <Arrow /></Link>
+              )}
+            </div>
+          )}
         </div>
         {image && (
           <div className="page-hero-image">
@@ -897,10 +972,20 @@ function AboutPage() {
         lead="A Vadodara-based team bringing together consulting, training and practical technology expertise."
         image={media.director}
         imageAlt="Dipak Shah, Director of Roshani Technologies"
+        ctaTo="/contact/"
+        ctaLabel="Talk to our team"
+        secondaryTo="/services/"
+        secondaryLabel="Explore services"
       />
       <section className="section-space">
         <div className="wrap about-story-grid">
-          <Eyebrow>Built on experience</Eyebrow>
+          <div className="about-story-visual">
+            <Eyebrow>Built on experience</Eyebrow>
+            <div className="about-story-photo">
+              <img src={media.roshaniParikh} alt="Roshani Parikh, Chief Architect at Roshani Technologies" loading="lazy" />
+            </div>
+            <span>Vadodara · Founded in 1988</span>
+          </div>
           <div className="about-story-copy">
             <h2>From a local vision to a wide range of expertise.</h2>
             <p>
@@ -916,12 +1001,41 @@ function AboutPage() {
           </div>
         </div>
       </section>
+      <section className="about-values-section section-space">
+        <div className="wrap">
+          <SectionTitle eyebrow="Mission & vision" title="Technology that helps people move forward." />
+          <div className="about-values-grid">
+            <article className="about-value-card">
+              <span>Our mission</span>
+              <p>Enhance productivity and streamline design, analysis and manufacturing through effective IT systems.</p>
+            </article>
+            <article className="about-value-card">
+              <span>Our vision</span>
+              <p>Drive innovation and excellence in every facet of our service.</p>
+            </article>
+          </div>
+        </div>
+      </section>
       <section className="achievement-section section-space">
         <div className="wrap achievement-grid">
           <SectionTitle eyebrow="Across years and borders" title="A track record shaped by collaboration." light />
           <ul className="achievement-list">
             {achievements.map((achievement) => <li key={achievement}>{achievement}<Arrow diagonal /></li>)}
           </ul>
+        </div>
+      </section>
+      <section className="about-strengths section-space">
+        <div className="wrap">
+          <SectionTitle eyebrow="Company strengths" title="Experience shaped by people and practice." />
+          <div className="strength-grid">
+            {reasonsToChoose.map((reason, index) => (
+              <article className="strength-card" key={reason.title}>
+                <span>0{index + 1}</span>
+                <h3>{reason.title}</h3>
+                <p>{reason.copy}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <section className="team-section section-space">
@@ -963,6 +1077,10 @@ function FranchisePage() {
         lead="Partner with the Roshani Technologies training arm to serve learners and employers in your region."
         image={media.franchise}
         imageAlt="Franchise opportunity at Roshani Technologies"
+        ctaTo="/contact/"
+        ctaLabel="Discuss a partnership"
+        secondaryTo="/services/"
+        secondaryLabel="Explore our services"
       />
       <section className="section-space">
         <div className="wrap franchise-grid">
@@ -990,6 +1108,124 @@ function FranchisePage() {
   );
 }
 
+function ServicesPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Services · Technology & consulting"
+        title="Practical technology and expertise for the work ahead."
+        lead="Explore Roshani Technologies’ existing services across software, hardware, skilled teams, training, architecture and product design."
+        image={media.software}
+        imageAlt="Software and technology training at Roshani Technologies"
+        ctaTo="/contact/"
+        ctaLabel="Enquire about services"
+        secondaryTo="/courses/"
+        secondaryLabel="Explore courses"
+      />
+      <section className="section-space service-overview">
+        <div className="wrap">
+          <div className="split-heading">
+            <SectionTitle
+              eyebrow="Service categories"
+              title="One team across a broad range of disciplines."
+              copy="Browse the service areas already offered by Roshani Technologies."
+            />
+            <Link className="text-link" to="/contact/">Talk to our team <Arrow /></Link>
+          </div>
+          <div className="services-grid">
+            {services.map((service) => (
+              <ServiceCard key={service.number} service={service} learnMoreTo={`#service-${service.number}`} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="service-details-section">
+        {services.map((service, index) => (
+          <article className={`service-detail${index % 2 ? ' service-detail-reverse' : ''}`} key={service.number} id={`service-${service.number}`}>
+            <div className="service-detail-image">
+              <img src={service.image} alt={`${service.title} services at Roshani Technologies`} loading="lazy" />
+            </div>
+            <div className="service-detail-copy">
+              <Eyebrow>Service {service.number}</Eyebrow>
+              <h2>{service.title}</h2>
+              <p>{service.details}</p>
+              <Link className="text-link" to="/contact/">Enquire about {service.title.toLowerCase()} <Arrow /></Link>
+            </div>
+          </article>
+        ))}
+      </section>
+      <section className="cta-band">
+        <div className="wrap cta-band-inner">
+          <div>
+            <Eyebrow>Need a solution?</Eyebrow>
+            <h2>Tell us what your team is working toward.</h2>
+            <p>Connect with Roshani Technologies to discuss services and consulting.</p>
+          </div>
+          <ButtonLink to="/contact/" variant="paper">Enquire about services</ButtonLink>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function CoursesPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Training & courses"
+        title="Choose a path. Build a future."
+        lead="Career-oriented learning for architecture, engineering and creative technology."
+        image={media.bim}
+        imageAlt="BIM training course at Roshani Technologies"
+        ctaTo="/student-registration-form/"
+        ctaLabel="Enquire about a course"
+        secondaryTo="/contact/"
+        secondaryLabel="Contact our team"
+      />
+      <section className="section-space courses-overview">
+        <div className="wrap">
+          <SectionTitle eyebrow="Current learning pathways" title="Explore the courses offered by Roshani." />
+          <div className="course-catalog-grid">
+            {courses.map((course) => <ProgramCard key={course.to} course={course} />)}
+          </div>
+        </div>
+      </section>
+      <section className="course-outcomes-section section-space">
+        <div className="wrap">
+          <SectionTitle eyebrow="Learning outcomes" title="A closer look at each course." />
+          <div className="course-outcomes-grid">
+            {courses.map((course, index) => {
+              const outcomes = courseOutcomes[index === 0 ? 'bim' : 'nata'];
+              return (
+                <article className="course-outcomes-card" key={course.to}>
+                  <div className="course-outcomes-image">
+                    <img src={course.image} alt={`${course.title} course`} loading="lazy" />
+                  </div>
+                  <div className="course-outcomes-copy">
+                    <Eyebrow>{course.subtitle}</Eyebrow>
+                    <h3>{course.title}</h3>
+                    <p>{course.description}</p>
+                    <ul className="check-list">
+                      {outcomes.map((outcome) => <li key={outcome}><span>+</span>{outcome}</li>)}
+                    </ul>
+                    <Link className="text-link" to={course.to}>View course details <Arrow /></Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="course-cta">
+        <div className="wrap course-cta-inner">
+          <div><Eyebrow>Ready when you are</Eyebrow><h2>Let’s find the right next step for you.</h2></div>
+          <ButtonLink to="/student-registration-form/" variant="paper">Register your interest</ButtonLink>
+        </div>
+      </section>
+    </>
+  );
+}
+
 function CoursePage({ kind }) {
   const isBim = kind === 'bim';
   const title = isBim ? 'Nav Nirman' : 'Lakshaya Nirman';
@@ -998,23 +1234,21 @@ function CoursePage({ kind }) {
   const lead = isBim
     ? 'Unlock your potential in the AEC industry with practical Building Information Modeling and Revit training.'
     : 'Prepare for architecture studies with focused support for the National Aptitude Test in Architecture.';
-  const details = isBim
-    ? [
-        'Understand how BIM supports planning, design, construction and infrastructure management.',
-        'Build practical experience with Autodesk Revit and real BIM case studies.',
-        'Explore architecture, structure and MEP workflows through project-based learning.',
-        'Learn with expert guidance, mentoring and ongoing doubt-solving support.',
-      ]
-    : [
-        'Develop drawing and observation skills.',
-        'Build a stronger sense of proportion and aesthetic sensitivity.',
-        'Practice critical thinking connected to the study of architecture.',
-        'Understand the NATA pathway for admission to B.Arch programs.',
-      ];
+  const details = courseOutcomes[isBim ? 'bim' : 'nata'];
 
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} lead={lead} image={image} imageAlt={`${title} training at Roshani Technologies`} />
+      <PageHero
+        eyebrow={eyebrow}
+        title={title}
+        lead={lead}
+        image={image}
+        imageAlt={`${title} training at Roshani Technologies`}
+        ctaTo="/student-registration-form/"
+        ctaLabel="Enquire about this course"
+        secondaryTo="/courses/"
+        secondaryLabel="View all courses"
+      />
       <section className="section-space">
         <div className="wrap course-layout">
           <div className="course-main-copy">
@@ -1079,6 +1313,8 @@ function RegistrationPage() {
         lead="Share your interests with our team and we’ll help you explore the right course."
         image={media.hero}
         imageAlt="Roshani Technologies student training"
+        ctaTo="/contact/"
+        ctaLabel="Talk to our team"
       />
       <section className="section-space">
         <div className="wrap">
@@ -1092,7 +1328,7 @@ function RegistrationPage() {
           </div>
         </div>
       </section>
-      <section className="registration-band">
+      <section className="registration-band" id="registration-form">
         <div className="wrap registration-layout">
           <div>
             <Eyebrow>Enquire or register</Eyebrow>
@@ -1162,6 +1398,10 @@ function ContactPage() {
         lead="Talk to us about a course, a project or a partnership. Our team is based in Vadodara, Gujarat."
         image={media.hero}
         imageAlt="Roshani Technologies office and training programs"
+        ctaTo="/student-registration-form/"
+        ctaLabel="Send an enquiry"
+        secondaryTo="/services/"
+        secondaryLabel="Explore services"
       />
       <section className="section-space">
         <div className="wrap contact-layout">
@@ -1187,6 +1427,12 @@ function ContactPage() {
               <span>Email</span>
               <a href="mailto:roshani@roshani.net">roshani@roshani.net <Arrow diagonal /></a>
             </div>
+            <div className="contact-socials">
+              <span>Follow Roshani</span>
+              <a href="https://www.facebook.com/roshanicomputerservices/" target="_blank" rel="noreferrer">Facebook <Arrow diagonal /></a>
+              <a href="https://www.instagram.com/roshanitechnologiespvt.ltd/" target="_blank" rel="noreferrer">Instagram <Arrow diagonal /></a>
+              <a href="https://www.youtube.com/@ROSHNICOMPUTERSERVICES" target="_blank" rel="noreferrer">YouTube <Arrow diagonal /></a>
+            </div>
           </div>
           <div className="contact-form-panel">
             <h3>Send an enquiry</h3>
@@ -1200,6 +1446,7 @@ function ContactPage() {
 }
 
 function BlogPage() {
+  const [featuredPost, ...otherPosts] = posts;
   return (
     <>
       <PageHero
@@ -1208,6 +1455,10 @@ function BlogPage() {
         lead="Ideas, course notes and updates from Roshani Technologies."
         image={media.bimStory}
         imageAlt="Roshani Technologies BIM training"
+        ctaTo={featuredPost ? featuredPost.path : '/contact/'}
+        ctaLabel={featuredPost ? 'Read the latest story' : 'Talk to our team'}
+        secondaryTo="/about/"
+        secondaryLabel="About Roshani"
       />
       <section className="section-space">
         <div className="wrap">
@@ -1215,8 +1466,9 @@ function BlogPage() {
             <SectionTitle eyebrow="The latest" title="From our journal" />
             <span>{posts.length} stories</span>
           </div>
+          {featuredPost && <FeaturedArticleCard post={featuredPost} />}
           <div className="story-grid story-grid-all">
-            {posts.map((post, index) => (
+            {otherPosts.map((post, index) => (
               <ArticleCard
                 key={post.url}
                 post={post}
@@ -1241,7 +1493,7 @@ function ArticlePage({ post }) {
       <section className="article-hero">
         <div className="wrap article-hero-inner">
           <Link to="/blog/" className="back-link"><Arrow /> All stories</Link>
-          <Eyebrow>{formatDate(post.published)} · Roshani journal</Eyebrow>
+          <Eyebrow>{formatDate(post.published)} · {articleCategory(post)}</Eyebrow>
           <h1>{title}</h1>
           <div className="article-hero-image"><img src={articleImage} alt="" fetchPriority="high" /></div>
         </div>
@@ -1286,7 +1538,12 @@ function GenericPage({ page }) {
   const blocks = blocksFromText(bodyFor(page));
   return (
     <>
-      <PageHero eyebrow="Roshani Technologies" title={title} />
+      <PageHero
+        eyebrow="Roshani Technologies"
+        title={title}
+        ctaTo="/contact/"
+        ctaLabel="Talk to our team"
+      />
       <section className="section-space">
         <div className="wrap rich-copy generic-copy">
           {blocks.map((block, index) => {
@@ -1314,7 +1571,13 @@ function ArchivePage() {
 
   return (
     <>
-      <PageHero eyebrow="Archive" title={year ? `Stories from ${formatDate(`${year}-${month}-${day}`)}` : `Stories: ${slug || 'all'}`} lead="Browse articles and updates from Roshani Technologies." />
+      <PageHero
+        eyebrow="Archive"
+        title={year ? `Stories from ${formatDate(`${year}-${month}-${day}`)}` : `Stories: ${slug || 'all'}`}
+        lead="Browse articles and updates from Roshani Technologies."
+        ctaTo="/blog/"
+        ctaLabel="Explore all stories"
+      />
       <section className="section-space">
         <div className="wrap story-grid story-grid-all">
           {(filteredPosts.length ? filteredPosts : posts).map((post, index) => (
@@ -1343,6 +1606,8 @@ function RoutedPage() {
   const location = useLocation();
   const path = normalizedPath(location.pathname);
   if (path === normalizedPath('/about/')) return <AboutPage />;
+  if (path === normalizedPath('/services/')) return <ServicesPage />;
+  if (path === normalizedPath('/courses/')) return <CoursesPage />;
   if (path === normalizedPath('/contact/')) return <ContactPage />;
   if (path === normalizedPath('/franchise/')) return <FranchisePage />;
   if (path === normalizedPath('/nav-nirman-professional-bim-course/')) return <CoursePage kind="bim" />;
