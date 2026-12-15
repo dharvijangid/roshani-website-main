@@ -1154,9 +1154,9 @@ a:focus-visible {
   gap: 28px 20px;
 }
 
-.team-grid-four {
+.team-grid-committee {
   margin-top: 38px;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 
 .team-card h3 {
@@ -2238,7 +2238,7 @@ a:focus-visible {
     max-width: 500px;
   }
 
-  .team-grid-four {
+  .team-grid-committee {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2373,7 +2373,7 @@ a:focus-visible {
 
   .services-grid,
   .feature-grid,
-  .team-grid-four,
+  .team-grid-committee,
   .testimonial-grid,
   .story-grid,
   .story-grid-all {
@@ -2856,7 +2856,7 @@ a:focus-visible {
   line-height: 1.65;
 }
 
-.home-team-section .team-grid-four {
+.home-team-section .team-grid-committee {
   gap: 24px;
 }
 
@@ -2945,8 +2945,8 @@ a:focus-visible {
 
 .testimonial-controls button {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-circle);
@@ -3029,7 +3029,7 @@ a:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .home-team-section .team-grid-four {
+  .home-team-section .team-grid-committee {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -3130,7 +3130,7 @@ a:focus-visible {
 
   .services-grid,
   .program-grid,
-  .home-team-section .team-grid-four {
+  .home-team-section .team-grid-committee {
     grid-template-columns: 1fr;
   }
 
@@ -4055,6 +4055,28 @@ a:focus-visible {
 
   .blog-listing-heading {
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero-visual-label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .team-section .team-grid-committee,
+  .testimonial-grid,
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .team-section .team-grid-committee,
+  .testimonial-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
   }
 }
 

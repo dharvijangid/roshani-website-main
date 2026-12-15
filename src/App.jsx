@@ -25,6 +25,7 @@ const media = {
   roshaniParikh: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-2024-07-24T122958.377.png',
   jagruti: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-2024-07-24T123048.984.png',
   ujala: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-2024-07-24T123138.863.png',
+  nachiket: '/images/nachiket-shah.png',
   bimStory: 'https://roshani.net/wp-content/uploads/2024/05/instagram-post--scaled.jpg',
   nataStory: 'https://roshani.net/wp-content/uploads/2024/07/NATA-2ND-BROCHOURE.png',
   openingVideo: 'https://www.youtube.com/embed/cXHrqS3XT64?feature=oembed',
@@ -137,6 +138,7 @@ const committee = [
   { name: 'Roshani Parikh', role: 'Chief Architect', image: media.roshaniParikh },
   { name: 'Jagruti Shah', role: 'Director', image: media.jagruti },
   { name: 'Ujala Shah', role: 'Technical Director', image: media.ujala },
+  { name: 'Nachiket Shah', role: 'Chief Executive Officer', image: media.nachiket },
 ];
 
 const achievements = [
@@ -738,7 +740,7 @@ function HomePage() {
             />
             <Link className="text-link" to="/about/">About the company <Arrow /></Link>
           </div>
-          <div className="team-grid team-grid-four">
+          <div className="team-grid team-grid-committee">
             {committee.map((person) => <TeamCard key={person.name} person={person} />)}
           </div>
         </div>
@@ -1128,7 +1130,7 @@ function AboutPage() {
       <section className="team-section section-space">
         <div className="wrap">
           <SectionTitle eyebrow="Managing committee" title="People with a shared point of view." />
-          <div className="team-grid team-grid-four">
+          <div className="team-grid team-grid-committee">
             {committee.map((person) => <TeamCard key={person.name} person={person} />)}
           </div>
         </div>

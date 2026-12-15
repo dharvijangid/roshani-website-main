@@ -108,13 +108,13 @@ Repeated home/about markup renders the same committee and testimonials data with
 
 ### App-used assets
 
-`App.jsx` defines 14 image references and one YouTube embed URL. The images are all remote URLs hosted on `roshani.net`; none are stored in the source tree.
+`App.jsx` defines 15 image references and one YouTube embed URL. Most images are remote URLs hosted on `roshani.net`; Nachiket Shah's transparent portrait is stored locally at `public/images/nachiket-shah.png`.
 
 | Use | Current media aliases |
 |---|---|
 | Brand and hero | `logo`, `hero` |
 | Courses and services | `bim`, `nata`, `software`, `structure`, `product` |
-| Franchise and team | `franchise`, `director`, `roshaniParikh`, `jagruti`, `ujala` |
+| Franchise and team | `franchise`, `director`, `roshaniParikh`, `jagruti`, `ujala`, `nachiket` |
 | Journal fallbacks | `bimStory`, `nataStory` |
 | Video | `openingVideo` — YouTube embed used on the Manjalpur article |
 
