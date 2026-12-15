@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Link,
   NavLink,
@@ -32,10 +32,15 @@ const media = {
 
 const navigation = [
   { label: 'About', to: '/about/' },
-  { label: 'Courses', to: '/nav-nirman-professional-bim-course/' },
+  {
+    label: 'Courses',
+    children: [
+      { label: 'Professional BIM · Nav Nirman', to: '/nav-nirman-professional-bim-course/' },
+      { label: 'NATA preparation · Lakshaya Nirman', to: '/lakshaya-nirman-nata-aspirants/' },
+    ],
+  },
   { label: 'Franchise', to: '/franchise/' },
   { label: 'Stories', to: '/blog/' },
-  { label: 'Contact', to: '/contact/' },
 ];
 
 const services = [
@@ -196,6 +201,44 @@ function SectionTitle({ eyebrow, title, copy, light = false }) {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const headerRef = useRef(null);
+  const location = useLocation();
+
+  const closeNavigation = () => {
+    setMenuOpen(false);
+    setCoursesOpen(false);
+  };
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setCoursesOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen && !coursesOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+        setCoursesOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        setCoursesOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen, coursesOpen]);
 
   return (
     <>
@@ -206,9 +249,9 @@ function Header() {
           <a href="tel:+919408788205">Call us <strong>+91 94087 88205</strong></a>
         </div>
       </div>
-      <header className="site-header">
+      <header className="site-header" ref={headerRef}>
         <div className="wrap header-inner">
-          <Link className="brand" to="/" aria-label="Roshani Technologies home" onClick={() => setMenuOpen(false)}>
+          <Link className="brand" to="/" aria-label="Roshani Technologies home" onClick={closeNavigation}>
             <img src={media.logo} alt="Roshani Technologies Pvt. Ltd." width="300" height="112" />
           </Link>
           <button
@@ -216,26 +259,69 @@ function Header() {
             type="button"
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
+            aria-controls="primary-navigation"
+            onClick={() => {
+              if (menuOpen) setCoursesOpen(false);
+              setMenuOpen(!menuOpen);
+            }}
           >
-            <span />
-            <span />
+            <span /><span />
           </button>
-          <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-            {navigation.map((item) => (
+          <div
+            id="primary-navigation"
+            className={`header-menu${menuOpen ? ' is-open' : ''}`}
+          >
+            <nav className="main-nav" aria-label="Main navigation">
+              <div className="nav-links">
+                {navigation.map((item) => (
+                  item.children ? (
+                    <div className={`nav-dropdown${coursesOpen ? ' is-open' : ''}`} key={item.label}>
+                      <button
+                        className={`nav-dropdown-toggle${item.children.some((child) => location.pathname.startsWith(child.to)) ? ' nav-active' : ''}`}
+                        type="button"
+                        aria-expanded={coursesOpen}
+                        aria-haspopup="true"
+                        aria-controls="courses-menu"
+                        onClick={() => setCoursesOpen((open) => !open)}
+                      >
+                        {item.label}
+                        <span className="nav-caret" aria-hidden="true" />
+                      </button>
+                      <div className="courses-menu" id="courses-menu" aria-label="Courses">
+                        {item.children.map((child) => (
+                          <NavLink key={child.to} to={child.to} onClick={closeNavigation}>
+                            {child.label}
+                            <Arrow diagonal />
+                          </NavLink>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeNavigation}
+                      className={({ isActive }) => (isActive ? 'nav-active' : '')}
+                    >
+                      {item.label}
+                    </NavLink>
+                  )
+                ))}
+              </div>
+            </nav>
+            <div className="header-actions">
               <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) => (isActive ? 'nav-active' : '')}
+                to="/contact/"
+                className={({ isActive }) => `header-contact${isActive ? ' nav-active' : ''}`}
+                onClick={closeNavigation}
               >
-                {item.label}
+                Contact
               </NavLink>
-            ))}
-            <ButtonLink to="/student-registration-form/" variant="accent" className="nav-cta">
-              Enquire now
-            </ButtonLink>
-          </nav>
+              <ButtonLink to="/student-registration-form/" variant="accent" className="nav-cta">
+                Enquire now
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </header>
     </>
@@ -302,30 +388,38 @@ function HomePage() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <Eyebrow>Roshani Technologies Pvt. Ltd. · Vadodara</Eyebrow>
-            <h1>Make what’s next <em>possible.</em></h1>
+            <Eyebrow>Learning and consulting since 1988 · Vadodara</Eyebrow>
+            <h1>Build the skills to shape <em>what’s next.</em></h1>
             <p className="hero-lede">
-              Practical training and consulting for the people shaping design, engineering and technology.
+              Practical training and technology consulting for learners and teams across architecture, engineering and creative technology.
             </p>
             <div className="hero-actions">
-              <ButtonLink to="/nav-nirman-professional-bim-course/" variant="paper">Explore our courses</ButtonLink>
-              <Link className="text-link text-link-light" to="/about/">Get to know us <Arrow /></Link>
+              <ButtonLink to="/nav-nirman-professional-bim-course/" variant="accent">Explore our courses</ButtonLink>
+              <a className="text-link text-link-light" href="#services">Explore our services <Arrow /></a>
             </div>
-            <div className="hero-note">
-              <span className="hero-note-mark">38</span>
-              <span>Years of learning, making and moving forward</span>
+            <div className="hero-proof">
+              <span className="hero-proof-mark">38</span>
+              <span><strong>Years of experience</strong><small>Training · software · consulting</small></span>
             </div>
           </div>
-          <div className="hero-art">
-            <div className="hero-image-frame">
-              <img src={media.hero} alt="Roshani Technologies training and design programs" width="1024" height="566" fetchPriority="high" />
+          <div className="hero-visual">
+            <div className="hero-visual-frame">
+              <img
+                src={media.director}
+                alt="Dipak Shah, Director at Roshani Technologies"
+                width="433"
+                height="577"
+                fetchPriority="high"
+              />
             </div>
-            <div className="hero-sticker">
-              <span>Learn</span>
-              <span>→</span>
-              <span>Build</span>
+            <div className="hero-visual-label">
+              <span>Roshani Technologies</span>
+              <strong>People. Practice. Possibility.</strong>
             </div>
-            <div className="hero-caption">Skills for a changing world</div>
+            <div className="hero-visual-card">
+              <span className="hero-visual-card-mark" aria-hidden="true">+</span>
+              <span><strong>Skills built around real work</strong><small>BIM · design · technology</small></span>
+            </div>
           </div>
         </div>
         <div className="hero-bottom-line" />
@@ -385,7 +479,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="services-section section-space">
+      <section className="services-section section-space" id="services">
         <div className="wrap">
           <div className="split-heading">
             <SectionTitle eyebrow="03 / Beyond the classroom" title="One partner. Many ways forward." />
