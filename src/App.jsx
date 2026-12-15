@@ -189,6 +189,39 @@ const testimonials = [
   },
 ];
 
+const motionTargets = [
+  '.recognition-heading',
+  '.about-home-visual',
+  '.about-home-content',
+  '.impact-card',
+  '.service-card',
+  '.program-card',
+  '.why-intro',
+  '.why-item',
+  '.team-card',
+  '.testimonial-card',
+  '.article-card',
+  '.featured-article',
+  '.page-hero-copy',
+  '.about-story-visual',
+  '.about-story-copy',
+  '.about-value-card',
+  '.strength-card',
+  '.achievement-grid > *',
+  '.franchise-grid > *',
+  '.service-detail',
+  '.course-outcomes-card',
+  '.course-layout > *',
+  '.feature-card',
+  '.registration-layout > *',
+  '.contact-item',
+  '.contact-socials',
+  '.contact-form-panel',
+  '.article-content-layout > *',
+  '.generic-copy',
+  '.footer-main > *',
+].join(',');
+
 function normalizedPath(value = '/') {
   let decoded = value;
   try {
@@ -449,9 +482,52 @@ function Footer() {
   );
 }
 
+function MotionEffects() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) return undefined;
+
+    document.documentElement.classList.add('motion-enabled');
+    let observer;
+    const frameId = requestAnimationFrame(() => {
+      const targets = document.querySelectorAll(motionTargets);
+      observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('motion-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+      targets.forEach((element) => {
+        if (element.classList.contains('motion-reveal')) return;
+        const siblings = Array.from(element.parentElement.children)
+          .filter((sibling) => sibling.matches(motionTargets));
+        const staggerIndex = Math.max(siblings.indexOf(element), 0);
+        element.style.setProperty('--motion-stagger', `${Math.min(staggerIndex, 4) * 65}ms`);
+        element.classList.add('motion-reveal');
+        observer.observe(element);
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      observer?.disconnect();
+    };
+  }, [location.pathname]);
+
+  return null;
+}
+
 function SiteLayout({ children }) {
   return (
     <>
+      <MotionEffects />
       <Header />
       <main>{children}</main>
       <Footer />
@@ -516,12 +592,23 @@ function HomePage() {
             <Eyebrow>Industry recognition &amp; collaboration</Eyebrow>
             <h2 id="recognition-title">Experience built through shared work.</h2>
           </div>
-          <div className="recognition-list">
-            {achievements.map((achievement) => (
-              <p className="recognition-item" key={achievement}>
-                <span aria-hidden="true">↗</span>{achievement}
-              </p>
-            ))}
+          <div className="recognition-marquee" role="region" aria-label="Company recognition and collaboration">
+            <div className="recognition-track">
+              <div className="recognition-list">
+                {achievements.map((achievement) => (
+                  <p className="recognition-item" key={achievement}>
+                    <span aria-hidden="true">↗</span>{achievement}
+                  </p>
+                ))}
+              </div>
+              <div className="recognition-list" aria-hidden="true">
+                {achievements.map((achievement) => (
+                  <p className="recognition-item" key={achievement}>
+                    <span aria-hidden="true">↗</span>{achievement}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

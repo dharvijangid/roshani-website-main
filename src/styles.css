@@ -4058,6 +4058,152 @@ a:focus-visible {
   }
 }
 
+.page-hero-copy > * {
+  animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.page-hero-copy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.page-hero-copy > :nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.page-hero-copy > :nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.page-hero-image {
+  animation: hero-visual-in 850ms cubic-bezier(0.2, 0.7, 0.25, 1) 100ms both;
+}
+
+.hero-visual-frame img,
+.page-hero-image img,
+.article-hero-image img,
+.featured-article-image img,
+.service-detail-image img,
+.about-story-photo img,
+.course-outcomes-image img,
+.service-image img,
+.program-image img,
+.team-photo img {
+  animation: media-fade-in 650ms ease-out both;
+}
+
+@keyframes media-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html.motion-enabled .motion-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition-delay: var(--motion-stagger, 0ms);
+}
+
+html.motion-enabled .motion-reveal.motion-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.recognition-marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.recognition-track {
+  display: flex;
+  width: max-content;
+  animation: recognition-scroll 52s linear infinite;
+}
+
+.recognition-marquee:hover .recognition-track {
+  animation-play-state: paused;
+}
+
+.recognition-list {
+  display: flex;
+  flex: 0 0 max-content;
+  grid-template-columns: none;
+  border: 0;
+}
+
+.recognition-item,
+.recognition-item + .recognition-item {
+  flex: 0 0 280px;
+  min-height: 92px;
+  padding: 18px 22px;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+}
+
+@keyframes recognition-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.service-card,
+.program-card,
+.team-card,
+.article-card,
+.featured-article,
+.course-outcomes-card,
+.strength-card,
+.about-value-card {
+  transition:
+    box-shadow var(--motion-medium) var(--ease-standard),
+    transform var(--motion-medium) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
+}
+
+.service-card:hover,
+.team-card:hover,
+.article-card:hover,
+.featured-article:hover,
+.course-outcomes-card:hover,
+.strength-card:hover,
+.about-value-card:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.team-photo img {
+  transition: transform var(--motion-medium) var(--ease-standard);
+}
+
+.team-card:hover .team-photo img {
+  transform: scale(1.035);
+}
+
+.course-outcomes-image img {
+  transition: transform var(--motion-medium) var(--ease-standard);
+}
+
+.course-outcomes-card:hover .course-outcomes-image img {
+  transform: scale(1.035);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.testimonial-controls button:active {
+  transform: scale(0.96);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -4066,5 +4212,25 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  html.motion-enabled .motion-reveal,
+  html.motion-enabled .motion-reveal.motion-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .recognition-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .recognition-track {
+    animation: none;
+  }
+
+  .recognition-list[aria-hidden="true"] {
+    display: none;
   }
 }
