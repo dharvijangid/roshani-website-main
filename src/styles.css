@@ -1257,6 +1257,12 @@ a:focus-visible {
   row-gap: 55px;
 }
 
+.archive-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
 .article-card-image {
   position: relative;
   display: block;
@@ -1852,6 +1858,8 @@ a:focus-visible {
 
 .rich-copy {
   max-width: 760px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .rich-copy h2 {

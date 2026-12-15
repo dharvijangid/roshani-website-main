@@ -1,8 +1,8 @@
 # Roshani Technologies Frontend Audit
 
 **Audit date:** 15 December 2026  
-**Scope:** Existing frontend source, dependency manifests, extracted website content/media inventories, and the Novatr public homepage as a visual reference.  
-**Change boundary:** This phase adds this report only. No application code, styles, business information, backend, Supabase, or authentication was changed.
+**Scope:** Frontend source, dependencies, extracted website content/media, production build, and browser validation. The Novatr homepage was used as a visual reference during the redesign.  
+**Change boundary:** The original project audit was read-only. The final quality pass made scoped frontend fixes to responsive text wrapping, archive filtering, and image sources. No backend, Supabase, authentication, or business content was changed.
 
 ## Executive summary
 
@@ -10,7 +10,7 @@ The site is a small, client-rendered React application built with Vite and React
 
 The largest redesign opportunity is visual rather than functional. Novatr’s current public homepage uses a higher-contrast, dark/navy presentation with a compact navigation, image-led hero, prominent course discovery action, impact figures, and more contemporary program cards. Those principles can inform a Roshani-specific redesign, without reusing Novatr’s logo, copy, imagery, metrics, or other brand assets.
 
-The most important implementation constraint is that almost all displayed media currently comes from the live `roshani.net` WordPress media host. The app has no local public asset directory and no locally bundled fonts. The current registration/contact forms also use `mailto:` rather than submitting to an application service.
+Most displayed media still comes from the live `roshani.net` WordPress media host, while Nachiket Shah's transparent portrait is stored locally. Oversized source images use verified smaller CDN variants. No webfont is bundled; the registration/contact forms continue to use `mailto:` rather than submitting to an application service.
 
 ## 1. Existing project architecture
 
@@ -35,14 +35,15 @@ Installed top-level package versions observed during the audit were React/React 
 |---|---|
 | `index.html` | Vite HTML entry, metadata, theme color, document title, and root mount element |
 | `src/main.jsx` | Creates the React root, wraps the app in `BrowserRouter`, and imports the global stylesheet |
-| `src/App.jsx` | Shared components, site data, page components, form logic, content helpers, and route dispatch; approximately 984 lines |
-| `src/styles.css` | Global design tokens, layout and component styles, page styles, and responsive breakpoints; approximately 1,584 lines |
+| `src/App.jsx` | Shared components, site data, page components, form logic, content helpers, and route dispatch; approximately 1,649 lines |
+| `src/styles.css` | Global design tokens, layout and component styles, page styles, and responsive breakpoints; approximately 3,613 lines |
 | `src/data/articles.json` | Five article records and one sample-page record |
+| `public/images/nachiket-shah.png` | Local transparent management portrait |
 | `extracted-content/` | WordPress page/content snapshots, crawl/extraction report, and image/video inventories |
 | `dist/` | Existing generated Vite build output |
 | `node_modules/` | Installed project dependencies |
 
-No separate `public/`, component, page, or asset directories were found. No Vite configuration, test configuration, or lint configuration appeared in the inspected project tree.
+No separate component or page directories were found. No Vite configuration, test configuration, or lint configuration appeared in the inspected project tree.
 
 ## 2. Existing pages and routes
 
@@ -82,7 +83,7 @@ The five routes below are rendered from `src/data/articles.json`:
 - `/:slug/` — slug dispatch; known page/article paths render content and unknown paths reach the not-found page
 - `*` — not-found page
 
-Archive pages are derived from the same five local article records; they do not represent a live WordPress archive API.
+Archive pages are derived from the same five local article records; category archives use the categories shown on article cards, and unmatched archives display an empty state. They do not represent a live WordPress archive API.
 
 The extraction snapshot reports 33 crawled source-site routes, nine WordPress page records, and five WordPress posts. That crawl includes WordPress templates and variants that are not standalone frontend routes in this React app. The extraction report records some source-side responses as HTTP 404 or 504; those are not React application routes.
 
@@ -117,6 +118,8 @@ Repeated home/about markup renders the same committee and testimonials data with
 | Franchise and team | `franchise`, `director`, `roshaniParikh`, `jagruti`, `ujala`, `nachiket` |
 | Journal fallbacks | `bimStory`, `nataStory` |
 | Video | `openingVideo` — YouTube embed used on the Manjalpur article |
+
+Large source images now use verified, dimension-appropriate CDN variants: NATA artwork at 1024×576, hero/opening artwork at 1024×566, the franchise graphic at 1024×725, and the heritage poster at 868×1536. These variants are approximately 103–275 KB instead of the 1.1–4.2 MB originals.
 
 The five article records also hold source-site image URLs. Article cards prefer the article’s own image, falling back to one of the shared media aliases.
 
@@ -170,21 +173,41 @@ No backend, authentication, or Supabase integration was found in the inspected f
 - External destinations were inventoried in source but were not all independently opened and validated during this audit; only the extraction report’s crawl-time results are available.
 - The source-site extraction report contains a broken Pagelayer image and inaccessible WordPress template URLs, but these are not links/assets currently wired into the React app.
 
-### Issues to address or confirm before implementation
+### Initial audit findings and current status
 
 1. **Placeholder sample page:** `/sample-page/` displays generic WordPress starter copy from the extraction snapshot. It should be excluded or replaced only after the desired Roshani content is confirmed.
-2. **Archive empty state:** `ArchivePage` falls back to rendering all posts when a filter has no matches. A user can request a category/date with no matching stories and see unrelated entries instead of an empty state.
+2. **Archive empty state — resolved:** Category archives now use the same derived categories shown on article cards; unmatched category, author, and date archives show an explicit empty state rather than unrelated stories.
 3. **Content parsing:** `blocksFromText` infers headings and lists from plain-text patterns. It is simple but can misclassify content and loses richer source formatting.
 4. **No article pagination/search:** The journal has five local posts and no search, category controls, or pagination.
 5. **Mail client dependency:** Form submission relies on a configured default email app. There is no on-page submitted/error state, so visitors without a mail client may not complete the enquiry.
 6. **Remote media dependency:** Key brand, team, course, and story images depend on the WordPress host. Availability, caching, responsive image variants, and fallback behavior are outside the app’s control.
-7. **Image layout/optimization:** Most `<img>` usages do not specify intrinsic dimensions or responsive `srcset`/`sizes`; this may cause layout shift and unnecessary downloads on smaller screens.
+7. **Image layout/optimization — partly addressed:** Large NATA, hero/opening, franchise, and heritage assets use verified resized CDN variants. Some remaining remote images still lack responsive `srcset`/`sizes` or intrinsic dimensions.
 8. **Single-file growth:** `App.jsx` currently combines route dispatch, content, components, and interaction code. Future visual updates will be safer if UI structure is separated without altering route slugs or behavior.
 9. **Repeated JSX:** Committee and testimonial grids are represented more than once even though their data arrays are shared.
 10. **Style consistency:** The existing palette and type are consistent at a broad level, but many component/page styles use literal colors in addition to root tokens. Responsive rules are centralized in one stylesheet at 1000px, 760px, and 480px breakpoints.
 11. **Limited font consistency:** System font fallback can differ across devices; no webfont is bundled or declared.
 
-## 7. Novatr-inspired redesign direction (Roshani-specific)
+## Final quality audit
+
+### Completed checks and fixes
+
+- Production browser checks covered 26 page, article, archive, and fallback paths at 1440, 1280, 1024, 768, 430, 390, and 360px: 182 layout checks, with no missing page headings or horizontal overflow.
+- Desktop/mobile navigation, dropdown dismissal, course navigation, sticky header, testimonial carousel, form validation, hover feedback, and reduced-motion behavior were verified in the production preview.
+- Eighteen unique images loaded across ten page types with no failed image requests. The local Nachiket portrait and resized NATA image also loaded with their expected dimensions.
+- Four oversized images were switched to validated CDN variants, reducing each from 1.1–4.2 MB to approximately 103–275 KB.
+- Fixed article-body overflow from long unbroken URLs and corrected category archive filtering/empty states.
+- `npm run build` passes. Installed direct dependencies are present and used; no backend client or API integration was found.
+
+### Remaining limitations
+
+- `/sample-page/` still contains generic WordPress starter copy from the original content snapshot; it was retained rather than replaced with invented Roshani content.
+- Enquiry forms retain their frontend-only `mailto:` behavior and require a configured email application; no backend submission or on-page delivery confirmation exists.
+- Most imagery remains dependent on external WordPress/CDN availability. Some image elements could still benefit from intrinsic dimensions and responsive `srcset`/`sizes`.
+- Inter/Manrope are listed in the CSS font stack but no webfont is loaded, so platforms may use different system fallbacks.
+- Imported article copy contains business metrics and superlatives that were not independently verified during this frontend audit.
+- There is no configured automated test or lint script. The production build reports two non-fatal React Router `"use client"` bundling warnings.
+
+## 7. Original Novatr-inspired redesign direction
 
 The reference was reviewed for broad composition and UI principles only. Recommended principles:
 
@@ -198,13 +221,13 @@ The reference was reviewed for broad composition and UI principles only. Recomme
 
 The current homepage already includes an intro, courses, services, committee, testimonials, stories, and contact CTA. These content sections can generally be retained and restyled/reordered rather than recreated.
 
-## 8. Retain, improve, or replace
+## 8. Initial implementation recommendations
 
 | Decision | Existing parts |
 |---|---|
 | **Retain** | React/Vite foundation; current business content and approved contact details; route slugs and path normalization; `BrowserRouter`; shared Header/Footer layout; course and article data; accessible form labels and native required-field checks; reduced-motion support; enquiry email destination |
-| **Improve** | Split `App.jsx` by feature/page; extract reusable testimonial/team grids; centralize typography/color/spacing tokens; add explicit media dimensions, responsive variants, and meaningful fallbacks; make archive empty behavior truthful; provide visible form handoff guidance; review placeholder sample page and content formatting |
-| **Replace visually** | Current warm forest/clay/sage visual treatment, page spacing/type scale, home hero composition, header treatment, course/service cards, and section transitions—using Roshani-specific assets and verified copy |
+| **Improve** | Further split `App.jsx` by feature/page; extract shared testimonial/team grids; add responsive image dimensions and `srcset`/`sizes`; review placeholder sample content and article formatting; improve enquiry handoff feedback |
+| **Redesigned** | Header, home hero, inner-page layouts, cards, motion, and responsive styling now use the Roshani-specific design system and existing company assets |
 
 ### Suggested implementation architecture after approval
 
@@ -243,16 +266,17 @@ This is a proposal, not an instruction to create those files now. The redesign s
 
 ## 9. Audit boundaries and source references
 
-This report is based on static inspection of the current application source and the project’s extracted-content inventories. The media availability counts and source crawl statuses above are taken from `extracted-content/extraction-report.md`; they were not re-crawled for this report. A full live link/browser compatibility test is not claimed.
+The original inventory and architecture sections are based on static inspection and the project’s extracted-content records. The final quality pass also ran the production build and browser checks across routes, interactions, image loading, and responsive viewports. Historical crawl counts and source-site crawl statuses remain those recorded in `extracted-content/extraction-report.md`.
 
 Key source references:
 
 - `package.json`, `README.md`, `index.html`
 - `src/main.jsx`, `src/App.jsx`, `src/styles.css`
 - `src/data/articles.json`
+- `public/images/nachiket-shah.png`
 - `extracted-content/asset-inventory.csv`
 - `extracted-content/images.json`, `extracted-content/videos.json`
 - `extracted-content/website-pages.json`, `extracted-content/website-content.md`
 - `extracted-content/extraction-report.md`
 
-**Next step:** Review this audit and approve the proposed direction or request changes. No redesign implementation has been started.
+**Status:** The frontend redesign and final quality pass are complete. Remaining limitations are listed above; no backend, Supabase, or authentication work was performed.

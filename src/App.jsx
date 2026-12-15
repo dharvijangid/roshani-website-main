@@ -14,20 +14,20 @@ const samplePage = articleData.samplePage;
 
 const media = {
   logo: 'https://roshani.net/wp-content/uploads/2024/07/ROSHANI-TECHNOLOGIES-PVT-LTD-LOGO--1024x382.png',
-  hero: 'https://roshani.net/wp-content/uploads/2024/06/HOME-PAGE-1-1024x566.png',
+  hero: 'https://i0.wp.com/roshani.net/wp-content/uploads/2024/06/HOME-PAGE-1.png?resize=1024%2C566&ssl=1',
   bim: 'https://roshani.net/wp-content/uploads/2024/06/NAV-NIRMAN-ARCHITECTURE-1024x558.png',
   nata: 'https://roshani.net/wp-content/uploads/2024/06/NATA-LAKSHAYA-NIRMAN-1024x567.png',
   software: 'https://roshani.net/wp-content/uploads/2024/06/CODE-YODHA-PROGRAMMING-1024x566.png',
   structure: 'https://roshani.net/wp-content/uploads/2024/06/prayojnarthak-nirman-structure-design-1024x567.png',
   product: 'https://roshani.net/wp-content/uploads/2024/06/rachnakar-product-design-1024x565.png',
-  franchise: 'https://roshani.net/wp-content/uploads/2024/06/franchise.png',
+  franchise: 'https://i0.wp.com/roshani.net/wp-content/uploads/2024/06/franchise.png?resize=1024%2C725&ssl=1',
   director: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-74.png',
   roshaniParikh: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-2024-07-24T122958.377.png',
   jagruti: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-2024-07-24T123048.984.png',
   ujala: 'https://roshani.net/wp-content/uploads/2024/07/image-removebg-preview-2024-07-24T123138.863.png',
   nachiket: '/images/nachiket-shah.png',
   bimStory: 'https://roshani.net/wp-content/uploads/2024/05/instagram-post--scaled.jpg',
-  nataStory: 'https://roshani.net/wp-content/uploads/2024/07/NATA-2ND-BROCHOURE.png',
+  nataStory: 'https://i0.wp.com/roshani.net/wp-content/uploads/2024/07/NATA-2ND-BROCHOURE.png?resize=1024%2C576&ssl=1',
   openingVideo: 'https://www.youtube.com/embed/cXHrqS3XT64?feature=oembed',
 };
 
@@ -970,6 +970,15 @@ function articleCategory(post) {
   return 'Learning & design';
 }
 
+function articleCategorySlug(post) {
+  return articleCategory(post)
+    .toLowerCase()
+    .replace(/\s*&\s*/g, '-')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 function FeaturedArticleCard({ post }) {
   const title = cleanText(post.title.replace(/ - ROSHANI TECHNOLOGIES PVT LTD$/i, ''));
   const summary = cleanText(post.excerpt || bodyFor(post)).replace(/\s+/g, ' ').slice(0, 260).trim();
@@ -1649,14 +1658,19 @@ function GenericPage({ page }) {
 
 function ArchivePage() {
   const { slug, year, month, day } = useParams();
+  const location = useLocation();
   const filteredPosts = useMemo(() => {
     if (year) {
       const prefix = `${year}-${month}-${day}`;
       return posts.filter((post) => (post.published || '').startsWith(prefix));
     }
-    if (slug === 'admin') return posts;
-    return posts.filter((post) => (post.path || '').toLowerCase().includes(slug || ''));
-  }, [day, month, slug, year]);
+    if (location.pathname.startsWith('/category/')) {
+      const categorySlug = slug === 'updates' ? 'company-updates' : slug;
+      return posts.filter((post) => articleCategorySlug(post) === categorySlug);
+    }
+    if (location.pathname.startsWith('/author/')) return slug === 'admin' ? posts : [];
+    return [];
+  }, [day, location.pathname, month, slug, year]);
 
   return (
     <>
@@ -1669,9 +1683,11 @@ function ArchivePage() {
       />
       <section className="section-space">
         <div className="wrap story-grid story-grid-all">
-          {(filteredPosts.length ? filteredPosts : posts).map((post, index) => (
-            <ArticleCard key={post.url} post={post} image={index % 2 ? media.nataStory : media.bimStory} />
-          ))}
+          {filteredPosts.length
+            ? filteredPosts.map((post, index) => (
+                <ArticleCard key={post.url} post={post} image={index % 2 ? media.nataStory : media.bimStory} />
+              ))
+            : <p className="archive-empty">No stories are available in this archive.</p>}
         </div>
       </section>
     </>
