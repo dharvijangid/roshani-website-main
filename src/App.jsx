@@ -46,39 +46,66 @@ const navigation = [
 const services = [
   {
     number: '01',
+    icon: 'software',
     title: 'Software solutions',
     copy: 'Design and engineering tools across CAD, CAM, CAE and BIM, alongside AR, VR, data and creative software.',
     image: media.software,
   },
   {
     number: '02',
+    icon: 'hardware',
     title: 'Hardware compatibility',
     copy: 'Practical hardware solutions configured to work smoothly with the software your team uses.',
     image: media.structure,
   },
   {
     number: '03',
+    icon: 'people',
     title: 'Skilled manpower',
     copy: 'Experienced teams across CAD, BIM, IoT, data, graphics and entertainment software.',
     image: media.product,
   },
   {
     number: '04',
+    icon: 'training',
     title: 'Corporate training',
     copy: 'Specialized programs designed to help teams develop skills and adapt to changing technologies.',
     image: media.bim,
   },
   {
     number: '05',
+    icon: 'architecture',
     title: 'Architecture & consultancy',
     copy: 'Architecture, interior and structural consultancy for considered, functional spaces.',
     image: media.nata,
   },
   {
     number: '06',
+    icon: 'product',
     title: 'Product design',
     copy: 'Product design consultancy focused on useful, thoughtful and user-centred outcomes.',
     image: media.product,
+  },
+];
+
+const courses = [
+  {
+    number: '01',
+    title: 'Nav Nirman',
+    subtitle: 'Professional BIM course',
+    description: 'Build practical skills in Building Information Modeling and Autodesk Revit for the AEC industry.',
+    image: media.bim,
+    to: '/nav-nirman-professional-bim-course/',
+    tone: 'sage',
+  },
+  {
+    number: '02',
+    title: 'Lakshaya Nirman',
+    subtitle: 'NATA aspirants',
+    description: 'Prepare for architecture admissions with a focus on drawing, observation, proportion and design aptitude.',
+    image: media.nata,
+    to: '/lakshaya-nirman-nata-aspirants/',
+    tone: 'sand',
   },
 ];
 
@@ -87,6 +114,33 @@ const committee = [
   { name: 'Roshani Parikh', role: 'Chief Architect', image: media.roshaniParikh },
   { name: 'Jagruti Shah', role: 'Director', image: media.jagruti },
   { name: 'Ujala Shah', role: 'Technical Director', image: media.ujala },
+];
+
+const achievements = [
+  'Recognized as a best mechanical partner in Hawaii, USA and San Francisco, USA',
+  'Technical meet of the Autodesk SAARC region in Singapore',
+  'Education and vertical partner events in Las Vegas',
+  'Autodesk global ATC meet in Auckland, New Zealand',
+  'Education partner recognition in Malaysia and Dubai',
+];
+
+const reasonsToChoose = [
+  {
+    title: 'Experience across disciplines',
+    copy: 'Founded in 1988, with work spanning engineering, architecture, product development, manufacturing, design and entertainment.',
+  },
+  {
+    title: 'Training and consulting together',
+    copy: 'Professional learning sits alongside technical consulting, helping people and teams put technology into practice.',
+  },
+  {
+    title: 'Technology-focused solutions',
+    copy: 'Expertise includes CAD, CAM, CAE, BIM, AR, VR, IoT, data, graphics and creative software.',
+  },
+  {
+    title: 'Built around practical work',
+    copy: 'The company focuses on improving productivity and streamlining design, analysis and manufacturing processes.',
+  },
 ];
 
 const testimonials = [
@@ -382,6 +436,12 @@ function SiteLayout({ children }) {
 
 function HomePage() {
   const latestPosts = posts.slice(0, 3);
+  const impactStats = [
+    { value: new Date().getFullYear() - 1988, label: 'years of learning and consulting', note: 'Founded in 1988' },
+    { value: services.length, label: 'listed service areas', note: 'From software to consultancy' },
+    { value: courses.length, label: 'featured learning pathways', note: 'BIM and NATA preparation' },
+    { value: committee.length, label: 'management committee members', note: 'Meet the team' },
+  ];
 
   return (
     <>
@@ -425,23 +485,95 @@ function HomePage() {
         <div className="hero-bottom-line" />
       </section>
 
-      <section className="intro-section section-space">
-        <div className="wrap intro-grid">
-          <div className="intro-label">
-            <Eyebrow>01 / What we do</Eyebrow>
-            <span className="vertical-note">People · Practice · Possibility</span>
+      <section className="recognition-strip" aria-labelledby="recognition-title">
+        <div className="wrap">
+          <div className="recognition-heading">
+            <Eyebrow>Industry recognition &amp; collaboration</Eyebrow>
+            <h2 id="recognition-title">Experience built through shared work.</h2>
           </div>
-          <div className="intro-copy">
-            <h2>Knowledge that moves from the classroom to the real world.</h2>
+          <div className="recognition-list">
+            {achievements.map((achievement) => (
+              <p className="recognition-item" key={achievement}>
+                <span aria-hidden="true">↗</span>{achievement}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-home section-space" id="about">
+        <div className="wrap about-home-grid">
+          <div className="about-home-visual">
+            <div className="about-home-portrait">
+              <img
+                src={media.roshaniParikh}
+                alt="Roshani Parikh, Chief Architect at Roshani Technologies"
+                loading="lazy"
+              />
+            </div>
+            <div className="about-home-portrait-secondary">
+              <img
+                src={media.jagruti}
+                alt="Jagruti Shah, Director at Roshani Technologies"
+                loading="lazy"
+              />
+            </div>
+            <div className="about-home-year">
+              <span>Founded in</span>
+              <strong>1988</strong>
+              <small>Vadodara, Gujarat</small>
+            </div>
+          </div>
+          <div className="about-home-content">
+            <Eyebrow>About Roshani</Eyebrow>
+            <h2>Experience at the intersection of people, technology and design.</h2>
             <p>
-              Founded by Dipak Shah in 1988, Roshani Technologies brings together professional training,
-              technical consulting and a hands-on understanding of how work gets done.
+              Founded by Dipak Shah in Vadodara in 1988, Roshani Technologies brings together consulting and training
+              across engineering, architecture, product development, design, manufacturing and creative disciplines.
             </p>
-            <Link className="text-link" to="/about/">Our story <Arrow /></Link>
+            <div className="about-home-values">
+              <article>
+                <span>Our mission</span>
+                <p>Enhance productivity and streamline design, analysis and manufacturing through effective IT systems.</p>
+              </article>
+              <article>
+                <span>Our vision</span>
+                <p>Drive innovation and excellence in every facet of our service.</p>
+              </article>
+            </div>
+            <ButtonLink to="/about/" variant="dark">Read more about Roshani</ButtonLink>
           </div>
-          <div className="intro-stat">
-            <strong>1988</strong>
-            <span>Founded in Vadodara</span>
+        </div>
+      </section>
+
+      <section className="impact-section section-space" id="impact">
+        <div className="wrap">
+          <div className="impact-heading">
+            <SectionTitle
+              eyebrow="Our impact"
+              title="A foundation built on experience."
+              copy="A snapshot of Roshani Technologies’ history, listed services, learning pathways and managing committee."
+              light
+            />
+          </div>
+          <div className="impact-grid">
+            {impactStats.map((stat) => <ImpactStatCard key={stat.label} {...stat} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="services-section section-space" id="services">
+        <div className="wrap">
+          <div className="split-heading">
+            <SectionTitle
+              eyebrow="Our services"
+              title="Technology and expertise for the work ahead."
+              copy="From software and hardware to training, skilled teams and design consultancy."
+            />
+            <Link className="text-link" to="/contact/">Talk to our team <Arrow /></Link>
+          </div>
+          <div className="services-grid">
+            {services.map((service) => <ServiceCard key={service.number} service={service} />)}
           </div>
         </div>
       </section>
@@ -450,76 +582,52 @@ function HomePage() {
         <div className="wrap">
           <div className="split-heading">
             <SectionTitle
-              eyebrow="02 / Learn with purpose"
+              eyebrow="Training and courses"
               title="Choose a path. Build a future."
               copy="Career-oriented learning for architecture, engineering and creative technology."
             />
             <Link className="text-link" to="/student-registration-form/">Ask about a course <Arrow /></Link>
           </div>
           <div className="program-grid">
-            <ProgramCard
-              number="01"
-              title="Nav Nirman"
-              subtitle="Professional BIM course"
-              description="Build practical skills in Building Information Modeling and Autodesk Revit for the AEC industry."
-              image={media.bim}
-              to="/nav-nirman-professional-bim-course/"
-              tone="sage"
-            />
-            <ProgramCard
-              number="02"
-              title="Lakshaya Nirman"
-              subtitle="NATA aspirants"
-              description="Prepare for architecture admissions with a focus on drawing, observation, proportion and design aptitude."
-              image={media.nata}
-              to="/lakshaya-nirman-nata-aspirants/"
-              tone="sand"
-            />
+            {courses.map((course) => <ProgramCard key={course.to} course={course} />)}
           </div>
         </div>
       </section>
 
-      <section className="services-section section-space" id="services">
+      <section className="why-section section-space">
+        <div className="wrap why-layout">
+          <div className="why-intro">
+            <SectionTitle
+              eyebrow="Why choose Roshani"
+              title="Practical knowledge. Broad technical perspective."
+              copy="Professional training and consulting informed by decades of work across technology and design."
+              light
+            />
+            <ButtonLink to="/contact/" variant="paper">Talk to our team</ButtonLink>
+          </div>
+          <div className="why-list">
+            {reasonsToChoose.map((reason, index) => (
+              <article className="why-item" key={reason.title}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <div><h3>{reason.title}</h3><p>{reason.copy}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="team-section section-space home-team-section" id="team">
         <div className="wrap">
           <div className="split-heading">
-            <SectionTitle eyebrow="03 / Beyond the classroom" title="One partner. Many ways forward." />
-            <p className="split-aside">Software, people and ideas—brought together to help projects and teams do their best work.</p>
+            <SectionTitle
+              eyebrow="Our team / management"
+              title="The people guiding Roshani Technologies."
+              copy="Meet the managing committee across learning, architecture and technical practice."
+            />
+            <Link className="text-link" to="/about/">About the company <Arrow /></Link>
           </div>
-          <div className="services-grid">
-            {services.map((service) => (
-              <article className="service-card" key={service.number}>
-                <span className="service-number">{service.number}</span>
-                <div className="service-image">
-                  <img src={service.image} alt="" loading="lazy" />
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="team-section section-space">
-        <div className="wrap team-layout">
-          <div className="team-intro">
-            <Eyebrow>04 / The people behind it</Eyebrow>
-            <h2>Good work starts with good people.</h2>
-            <p>
-              Meet the managing committee guiding Roshani Technologies across learning, architecture and technical practice.
-            </p>
-            <ButtonLink to="/about/" variant="dark">More about Roshani</ButtonLink>
-          </div>
-          <div className="team-grid">
-            {committee.map((person) => (
-              <article className="team-card" key={person.name}>
-                <div className="team-photo">
-                  <img src={person.image} alt={`${person.name}, ${person.role} at Roshani Technologies`} loading="lazy" />
-                </div>
-                <h3>{person.name}</h3>
-                <p>{person.role}</p>
-              </article>
-            ))}
+          <div className="team-grid team-grid-four">
+            {committee.map((person) => <TeamCard key={person.name} person={person} />)}
           </div>
         </div>
       </section>
@@ -527,24 +635,20 @@ function HomePage() {
       <section className="testimonial-section section-space">
         <div className="wrap">
           <div className="split-heading">
-            <SectionTitle eyebrow="05 / In their words" title="Learning that stays with you." />
-            <span className="quote-glyph" aria-hidden="true">“</span>
+            <SectionTitle
+              eyebrow="Student success stories"
+              title="Feedback from Roshani learners."
+              copy="These testimonials are shared by students about their learning experience."
+            />
           </div>
-          <div className="testimonial-grid">
-            {testimonials.map((item) => (
-              <blockquote className="testimonial-card" key={item.name}>
-                <p>“{item.quote}”</p>
-                <cite>{item.name}</cite>
-              </blockquote>
-            ))}
-          </div>
+          <TestimonialCarousel items={testimonials} />
         </div>
       </section>
 
       <section className="stories-section section-space">
         <div className="wrap">
           <div className="split-heading">
-            <SectionTitle eyebrow="06 / From the journal" title="Ideas, people and progress." />
+            <SectionTitle eyebrow="From the journal" title="Ideas, people and progress." />
             <Link className="text-link" to="/blog/">All stories <Arrow /></Link>
           </div>
           <div className="story-grid">
@@ -558,28 +662,184 @@ function HomePage() {
       <section className="cta-band">
         <div className="wrap cta-band-inner">
           <div>
-            <Eyebrow>Start a conversation</Eyebrow>
-            <h2>Your next chapter starts with a question.</h2>
+            <Eyebrow>Let’s take the next step</Eyebrow>
+            <h2>Training, consulting or a new idea—we’re ready to talk.</h2>
+            <p>Connect with Roshani Technologies in Vadodara.</p>
           </div>
-          <ButtonLink to="/contact/" variant="paper">Talk to Roshani</ButtonLink>
+          <div className="cta-actions">
+            <ButtonLink to="/contact/" variant="paper">Contact Roshani</ButtonLink>
+            <ButtonLink to="/student-registration-form/" variant="outline-light">Enquire now</ButtonLink>
+          </div>
         </div>
       </section>
     </>
   );
 }
 
-function ProgramCard({ number, title, subtitle, description, image, to, tone }) {
+function ImpactStatCard({ value, label, note }) {
+  return (
+    <article className="impact-card">
+      <strong className="impact-number"><ImpactCounter value={value} /></strong>
+      <p>{label}</p>
+      <span>{note}</span>
+    </article>
+  );
+}
+
+function ImpactCounter({ value }) {
+  const [count, setCount] = useState(0);
+  const counterRef = useRef(null);
+
+  useEffect(() => {
+    const element = counterRef.current;
+    if (!element) return undefined;
+
+    let frameId = 0;
+    let observer;
+    const animate = () => {
+      const start = performance.now();
+      const update = (now) => {
+        const progress = Math.min((now - start) / 1100, 1);
+        const eased = 1 - ((1 - progress) ** 3);
+        setCount(Math.round(value * eased));
+        if (progress < 1) frameId = requestAnimationFrame(update);
+      };
+      frameId = requestAnimationFrame(update);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(value);
+      return undefined;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      animate();
+      return () => cancelAnimationFrame(frameId);
+    }
+
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        animate();
+        observer.disconnect();
+      }
+    }, { threshold: 0.4 });
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frameId);
+    };
+  }, [value]);
+
+  return <span ref={counterRef}>{count.toLocaleString('en-IN')}</span>;
+}
+
+function ServiceIcon({ kind }) {
+  const commonProps = {
+    'aria-hidden': true,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    strokeWidth: 1.6,
+    viewBox: '0 0 24 24',
+  };
+
+  switch (kind) {
+    case 'software':
+      return <svg {...commonProps}><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18" /></svg>;
+    case 'hardware':
+      return <svg {...commonProps}><rect x="4" y="4" width="16" height="13" rx="2" /><path d="M8 21h8m-4-4v4" /></svg>;
+    case 'people':
+      return <svg {...commonProps}><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-11a3 3 0 1 1 0 6m2 5v-1a5 5 0 0 0-3-4.58" /></svg>;
+    case 'training':
+      return <svg {...commonProps}><path d="M4 20V5l8-2 8 2v15M8 9h1m6 0h1m-8 4h1m6 0h1m-8 4h8" /></svg>;
+    case 'architecture':
+      return <svg {...commonProps}><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M8 10h.01M16 10h.01" /></svg>;
+    case 'product':
+      return <svg {...commonProps}><path d="m14 4 6 6-10 10-6 1 1-6L15 5a2 2 0 0 1 3 0zM13 6l5 5" /></svg>;
+    default:
+      return null;
+  }
+}
+
+function ServiceCard({ service }) {
+  return (
+    <article className="service-card">
+      <div className="service-card-heading">
+        <span className="service-number">{service.number}</span>
+        <span className="service-icon"><ServiceIcon kind={service.icon} /></span>
+      </div>
+      <div className="service-image">
+        <img src={service.image} alt={`${service.title} at Roshani Technologies`} loading="lazy" />
+      </div>
+      <h3>{service.title}</h3>
+      <p>{service.copy}</p>
+      <Link className="service-link" to="/contact/">
+        Learn more <Arrow />
+      </Link>
+    </article>
+  );
+}
+
+function TeamCard({ person }) {
+  return (
+    <article className="team-card">
+      <div className="team-photo">
+        <img
+          src={person.image}
+          alt={`${person.name}, ${person.role} at Roshani Technologies`}
+          loading="lazy"
+        />
+      </div>
+      <h3>{person.name}</h3>
+      <p>{person.role}</p>
+    </article>
+  );
+}
+
+function TestimonialCarousel({ items }) {
+  const railRef = useRef(null);
+
+  const move = (direction) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    rail.scrollBy({ left: direction * rail.clientWidth, behavior });
+  };
+
+  return (
+    <div className="testimonial-carousel">
+      <div className="testimonial-controls">
+        <button type="button" aria-label="Previous testimonials" onClick={() => move(-1)}>←</button>
+        <button type="button" aria-label="Next testimonials" onClick={() => move(1)}>→</button>
+      </div>
+      <div className="testimonial-rail" ref={railRef} aria-label="Student testimonials">
+        {items.map((item) => (
+          <blockquote className="testimonial-card" key={item.name}>
+            <p>“{item.quote}”</p>
+            <cite>{item.name}</cite>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProgramCard({ course }) {
+  const { number, title, subtitle, description, image, to, tone } = course;
+
   return (
     <article className={`program-card program-${tone}`}>
       <div className="program-image">
-        <img src={image} alt="" loading="lazy" />
+        <img src={image} alt={`${title} course artwork`} loading="lazy" />
         <span className="program-index">{number}</span>
       </div>
       <div className="program-copy">
         <p className="program-kicker">{subtitle}</p>
         <h3>{title}</h3>
         <p>{description}</p>
-        <Link className="circle-link" to={to} aria-label={`Learn more about ${title}`}><Arrow diagonal /></Link>
+        <Link className="program-link" to={to}>Course details <Arrow /></Link>
       </div>
     </article>
   );
@@ -629,14 +889,6 @@ function PageHero({ eyebrow, title, lead, image, imageAlt = '' }) {
 }
 
 function AboutPage() {
-  const achievements = [
-    'Recognized as a best mechanical partner in Hawaii, USA and San Francisco, USA',
-    'Technical meet of the Autodesk SAARC region in Singapore',
-    'Education and vertical partner events in Las Vegas',
-    'Autodesk global ATC meet in Auckland, New Zealand',
-    'Education partner recognition in Malaysia and Dubai',
-  ];
-
   return (
     <>
       <PageHero
@@ -676,15 +928,7 @@ function AboutPage() {
         <div className="wrap">
           <SectionTitle eyebrow="Managing committee" title="People with a shared point of view." />
           <div className="team-grid team-grid-four">
-            {committee.map((person) => (
-              <article className="team-card" key={person.name}>
-                <div className="team-photo">
-                  <img src={person.image} alt={`${person.name}, ${person.role} at Roshani Technologies`} loading="lazy" />
-                </div>
-                <h3>{person.name}</h3>
-                <p>{person.role}</p>
-              </article>
-            ))}
+            {committee.map((person) => <TeamCard key={person.name} person={person} />)}
           </div>
         </div>
       </section>
