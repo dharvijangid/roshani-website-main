@@ -249,8 +249,9 @@ a:hover .arrow {
 .hero-grid {
   display: grid;
   min-height: 600px;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 0.93fr;
   align-items: center;
+  gap: 50px;
   padding-top: 65px;
   padding-bottom: 85px;
 }

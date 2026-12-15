@@ -316,6 +316,17 @@ function HomePage() {
               <span>Years of learning, making and moving forward</span>
             </div>
           </div>
+          <div className="hero-art">
+            <div className="hero-image-frame">
+              <img src={media.hero} alt="Roshani Technologies training and design programs" width="1024" height="566" fetchPriority="high" />
+            </div>
+            <div className="hero-sticker">
+              <span>Learn</span>
+              <span>→</span>
+              <span>Build</span>
+            </div>
+            <div className="hero-caption">Skills for a changing world</div>
+          </div>
         </div>
         <div className="hero-bottom-line" />
       </section>
